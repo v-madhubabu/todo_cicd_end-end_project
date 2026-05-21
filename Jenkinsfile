@@ -14,7 +14,7 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        git branch: 'main', url: 'https://github.com/jadalaramani/todo_cicd_end-end_project.git'
+        git branch: 'main', url: 'https://github.com/v-madhubabu/todo_cicd_end-end_project.git'
       }
     }
 
@@ -59,7 +59,7 @@ stage('QUALITY GATE') {
 
     stage('Login to Docker Hub') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'docker-hub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+        withCredentials([usernamePassword(credentialsId: 'docker-hub-creds', usernameVariable: 'DOCKER_USERNAME', passwordVariable: 'DOCKER_PASSWORD')]) {
          sh ' docker login -u $DOCKER_USER  -p $DOCKER_PASS'
         }
       }
